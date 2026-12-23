@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Header Check</title>
+  <meta name="description" content="Grade a website's security headers and see how to fix them.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Header Check</h1>
+    <p class="muted">Grades a website's security headers from A to F and shows how to fix each problem.</p>
+  </header>
+
+  <form id="url-form" class="panel" hidden>
+    <div>
+      <label for="url">Website address</label>
+      <div class="row">
+        <input id="url" type="text" placeholder="example.com" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <button class="primary" id="go">Check site</button>
+      </div>
+    </div>
+  </form>
+
+  <details id="paste" class="panel">
+    <summary>Paste headers</summary>
+    <p class="muted">In a terminal, run <b>curl -sIL https://example.com</b> and paste the result.</p>
+    <form id="paste-form" class="stack">
+      <label for="headers">Response headers</label>
+      <textarea id="headers" rows="9" spellcheck="false"></textarea>
+      <div class="row">
+        <button class="primary">Grade these headers</button>
+        <button type="button" data-sample="weak">Weak example</button>
+        <button type="button" data-sample="strong">Strong example</button>
+      </div>
+    </form>
+  </details>
+
+  <p id="error" class="error" role="alert" hidden></p>
+  <section id="result" class="panel" aria-live="polite" hidden></section>
+</main>
+<script src="src/grade.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
